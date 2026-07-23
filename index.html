@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- =================================================================
+     RESTE À CONFIRMER AVANT MISE EN LIGNE :
+       [ADRESSE] adresse exacte à Labège 31670   (footer + JSON-LD)
+       [SIRET]   numéro SIRET                     (footer)
+       [NOTE]    note Google + nombre d'avis      (hero + JSON-LD)
+     Confirmé : tél 06 58 79 52 54, e-mail couvreur31.pro@gmail.com
+
+     FORMULAIRE (Web3Forms, aucune base de données) :
+       Créer une clé sur https://web3forms.com, réception =
+       couvreur31.pro@gmail.com, puis remplacer WEB3FORMS_ACCESS_KEY.
+     ================================================================= -->
+
+<title>Couvreur zingueur à Labège et Toulouse — Couvreur 31</title>
+<meta name="description" content="Couvreur 31, couvreur zingueur à Labège (31670) et dans le bassin toulousain. Installation et réparation de toitures et de gouttières, inspection de toiture, réparation après tempête. Devis gratuit, 06 58 79 52 54.">
+<!-- MAQUETTE DE PRÉSENTATION : noindex tant que le client n'a pas validé.
+     Retirer cette ligne le jour de la mise en ligne définitive. -->
+<meta name="robots" content="noindex, nofollow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Couvreur zingueur à Labège et Toulouse — Couvreur 31">
+<meta property="og:description" content="Installation et réparation de toitures et gouttières à Labège et autour de Toulouse. Devis gratuit.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="assets/chantier-neuf-toiture.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   COUVREUR 31 — couvreur zingueur, Labège
+   Ardoise + tuile terracotta + blanc cassé. Filets fins,
+   beaucoup de blanc, zéro ombre floue.
+   ============================================================ */
+:root{
+  --ardoise:#22303a;        /* base sombre */
+  --ardoise-d:#18232b;      /* footer */
+  --encre:#1d2830;          /* texte */
+  --encre-doux:#5a6a76;     /* texte secondaire */
+  --craie:#f6f4f0;          /* fond principal */
+  --craie-2:#eeebe4;        /* fond alterné */
+  --tuile:#b8532c;          /* accent, rare */
+  --tuile-d:#98411f;
+  --filet:rgba(34,48,58,.16);
+  --filet-clair:rgba(255,255,255,.16);
+
+  --s--1:clamp(.8rem,.76rem+.2vw,.88rem);
+  --s-0:clamp(1rem,.96rem+.25vw,1.12rem);
+  --s-1:clamp(1.15rem,1.05rem+.4vw,1.35rem);
+  --s-2:clamp(1.45rem,1.25rem+1vw,2rem);
+  --s-3:clamp(2rem,1.55rem+2.2vw,3.1rem);
+
+  --pad-x:clamp(1.25rem,5vw,4.5rem);
+  --sect-y:clamp(3.5rem,7vw,6.5rem);
+  --maxw:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:var(--s-0);line-height:1.65;color:var(--encre);background:var(--craie);
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;font-weight:800}
+h1{font-size:var(--s-3)}
+h2{font-size:var(--s-2)}
+h3{font-size:var(--s-1);font-weight:700}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad-x)}
+.sect{padding-block:var(--sect-y)}
+.kicker{font-size:var(--s--1);text-transform:uppercase;letter-spacing:.22em;
+  font-weight:600;color:var(--tuile);margin-bottom:.9rem}
+.lead{color:var(--encre-doux);max-width:56ch;margin-top:1rem}
+.sombre{background:var(--ardoise);color:#e7ecf0}
+.sombre .lead{color:#a8b8c4}
+.sombre .kicker{color:#d98a63}
+.alt{background:var(--craie-2)}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:var(--s-0);
+  padding:.85rem 1.35rem;text-decoration:none;border:1px solid transparent;border-radius:2px;
+  transition:background .15s,color .15s,border-color .15s}
+.btn-cta{background:var(--tuile);color:#fff}
+.btn-cta:hover{background:var(--tuile-d)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn-line:hover{background:rgba(255,255,255,.08)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* ---- Header ---- */
+header{border-bottom:1px solid var(--filet);background:var(--craie)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}
+.marque{display:flex;flex-direction:column;line-height:1.15}
+.marque b{font-size:1.2rem;letter-spacing:-.02em}
+.marque span{font-size:var(--s--1);color:var(--encre-doux);text-transform:uppercase;letter-spacing:.14em}
+@media(max-width:430px){.nav .btn span{display:none}}
+
+/* ---- Hero ---- */
+.hero{border-bottom:1px solid var(--filet)}
+.hero .g{display:grid;grid-template-columns:1fr;gap:clamp(1.75rem,4vw,3rem);align-items:center}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.hero .avis{margin-top:1.25rem;font-size:var(--s--1);color:var(--encre-doux)}
+.hero .avis b{color:var(--tuile)}
+.hero figure{border:1px solid var(--filet);overflow:hidden}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* ---- Prestations : liste à filets ---- */
+.presta{margin-top:2.5rem;border-top:1px solid var(--filet)}
+.presta li{list-style:none;border-bottom:1px solid var(--filet);
+  display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;padding:1.25rem 0;
+  break-inside:avoid;-webkit-column-break-inside:avoid}
+.presta .ic{width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--filet)}
+.presta .ic svg{width:19px;height:19px;fill:none;stroke:var(--tuile);stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+.presta p{color:var(--encre-doux);font-size:var(--s--1);margin-top:.15rem}
+
+/* ---- Bandeau réassurance ---- */
+.bandeau{display:grid;grid-template-columns:1fr;gap:1.25rem;border-top:1px solid var(--filet-clair);
+  border-bottom:1px solid var(--filet-clair);padding-block:1.75rem;margin-top:2rem}
+.bandeau div b{display:block;font-size:var(--s-1)}
+.bandeau div span{color:#a8b8c4;font-size:var(--s--1)}
+
+/* ---- Réalisations ---- */
+.gal{margin-top:2.5rem;display:grid;grid-template-columns:1fr;gap:1.5rem}
+.gal figure{border:1px solid var(--filet);background:#fff}
+.gal img{width:100%;height:auto}
+.gal figcaption{padding:.75rem 1rem;font-size:var(--s--1);color:var(--encre-doux)}
+.vignettes{margin-top:1.5rem;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.vignettes figure{border:1px solid var(--filet);background:#fff}
+.vignettes img{width:100%;height:auto}
+.vignettes figcaption{padding:.6rem .75rem;font-size:.78rem;color:var(--encre-doux);line-height:1.4}
+
+/* ---- Zone ---- */
+.communes{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.communes span{border:1px solid var(--filet-clair);padding:.4rem .8rem;font-size:var(--s--1);font-weight:600}
+
+/* ---- Contact ---- */
+.cg{display:grid;grid-template-columns:1fr;gap:clamp(2rem,4vw,3.5rem);margin-top:2.5rem}
+.coord dl{display:grid;gap:1.25rem}
+.coord dt{font-size:var(--s--1);text-transform:uppercase;letter-spacing:.14em;color:#a8b8c4;font-weight:600}
+.coord dd{margin:0}
+.coord a.big{font-size:var(--s-1);font-weight:800;color:#fff;text-decoration:none}
+.coord p{color:#a8b8c4}
+form .champ{margin-bottom:1rem}
+form label{display:block;font-weight:600;font-size:var(--s--1);margin-bottom:.35rem}
+form input,form select,form textarea{width:100%;font:inherit;font-size:var(--s-0);
+  padding:.7rem .8rem;border:1px solid var(--filet);border-radius:2px;background:#fff;color:var(--encre)}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--tuile);border-color:var(--tuile)}
+form textarea{min-height:100px;resize:vertical}
+.formcard{background:var(--craie);border:1px solid var(--filet);padding:clamp(1.25rem,3vw,2rem);color:var(--encre)}
+.formcard label{color:var(--encre)}
+.msg{margin-top:.75rem;font-weight:700;display:none;font-size:var(--s--1)}
+.msg.ok{display:block;color:#1f7a34}
+.msg.err{display:block;color:#b3261e}
+
+/* ---- Footer ---- */
+footer{background:var(--ardoise-d);color:#93a5b2;font-size:var(--s--1);
+  padding-block:2.5rem 6rem;border-top:1px solid var(--filet-clair)}
+footer b{color:#e7ecf0;font-size:var(--s-0);display:block;margin-bottom:.35rem}
+footer a{color:#d98a63}
+footer .zone{margin-top:1rem}
+footer .legal{margin-top:1rem;line-height:1.8}
+
+/* ---- Barre appel mobile ---- */
+.callbar{position:fixed;inset:auto 0 0 0;z-index:50;display:flex;background:var(--tuile)}
+.callbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.95rem .5rem;color:#fff;text-decoration:none;font-weight:700}
+.callbar a.b{background:var(--ardoise);flex:0 0 42%}
+.callbar svg{width:18px;height:18px}
+
+@media(min-width:640px){
+  .bandeau{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:1fr 1fr}
+  .vignettes{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:900px){
+  .hero .g{grid-template-columns:1.05fr .95fr}
+  .presta ul{columns:2;column-gap:3rem}
+  .cg{grid-template-columns:.9fr 1.1fr}
+  .callbar{display:none}
+  footer{padding-bottom:2.5rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="marque"><b>Couvreur 31</b><span>Couvreur zingueur · Labège</span></div>
+    <a class="btn btn-cta" href="tel:+33658795254">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>06 58 79 52 54</span>
+    </a>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero sect">
+  <div class="wrap g">
+    <div>
+      <p class="kicker">Labège · Bassin toulousain</p>
+      <h1>Couvreur zingueur à Labège et autour de Toulouse</h1>
+      <p class="lead">Toitures et gouttières : pose, réparation, inspection. Je me déplace, je regarde, je vous dis ce qu'il faut faire et combien ça coûte. Le devis est gratuit.</p>
+      <div class="actions">
+        <a class="btn btn-cta" href="#contact">Demander un devis gratuit</a>
+        <a class="btn btn-line" href="tel:+33658795254">Appeler le 06 58 79 52 54</a>
+      </div>
+      <!-- Ligne d'avis à remettre une fois la note et le nombre d'avis Google confirmés :
+           <p class="avis"><b>★★★★★</b> X,X sur 5 sur Google (N avis)</p> -->
+    </div>
+    <figure>
+      <img src="assets/chantier-neuf-toiture.jpg" width="1100" height="825" alt="Pose de la couverture en tuiles sur une maison neuve en brique, chantier Couvreur 31 près de Labège">
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Prestations ===== -->
+<section class="sect" id="prestations">
+  <div class="wrap">
+    <p class="kicker">Ce que je fais</p>
+    <h2>Toitures et gouttières</h2>
+    <p class="lead">Six prestations, sur les maisons de particuliers du secteur.</p>
+
+    <div class="presta">
+      <ul>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></span>
+          <span><h3>Installation de toitures</h3><p>Couverture neuve en tuiles, sur construction ou sur toiture entièrement déposée.</p></span>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="m9 15 2 2 4-4"/></svg></span>
+          <span><h3>Réparation de toitures</h3><p>Tuiles cassées ou déplacées, faîtage, solins : je reprends ce qui laisse passer l'eau.</p></span>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M6 7v9a2 2 0 0 0 2 2h9"/><path d="M17 14v6"/></svg></span>
+          <span><h3>Installation de gouttières</h3><p>Pose de gouttières et de descentes, en zinc ou en PVC, avec les crochets adaptés.</p></span>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M6 7v9a2 2 0 0 0 2 2h5"/><path d="m15 16 3 3 3-3"/></svg></span>
+          <span><h3>Réparation de gouttières</h3><p>Gouttière percée, descellée ou bouchée : réparation ou remplacement de la section.</p></span>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <span><h3>Inspection de toitures</h3><p>Contrôle de l'état de la couverture, avant achat, avant travaux ou après un doute.</p></span>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="m13 12-3 4h4l-3 4"/></svg></span>
+          <span><h3>Réparation après vent ou orage</h3><p>Intervention après une tempête : bâchage si besoin, puis remise en état de la toiture.</p></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Réassurance ===== -->
+<section class="sombre sect">
+  <div class="wrap">
+    <p class="kicker">Comment je travaille</p>
+    <h2>Un seul interlocuteur, du devis au dernier gravat</h2>
+    <div class="bandeau">
+      <div><b>Déplacement gratuit</b><span>Je viens voir la toiture et je chiffre sans frais.</span></div>
+      <div><b>Garantie décennale</b><span>Travaux couverts par la garantie décennale.</span></div>
+      <div><b>Artisan basé à Labège</b><span>Sur place vite, je connais le bâti du secteur.</span></div>
+    </div>
+
+    <p class="kicker" style="margin-top:2.5rem">Où j'interviens</p>
+    <div class="communes">
+      <span>Labège</span><span>Toulouse</span><span>Ramonville-Saint-Agne</span>
+      <span>Saint-Orens-de-Gameville</span><span>Castanet-Tolosan</span><span>Escalquens</span>
+      <span>Balma</span><span>Auzeville-Tolosane</span>
+    </div>
+    <p class="lead" style="margin-top:1rem">Et les communes autour, dans tout le bassin toulousain. Un doute sur la vôtre : appelez, je vous le dis tout de suite.</p>
+  </div>
+</section>
+
+<!-- ===== Réalisations ===== -->
+<section class="sect alt" id="realisations">
+  <div class="wrap">
+    <p class="kicker">La preuve par le chantier</p>
+    <h2>Mes réalisations</h2>
+    <p class="lead">Mes propres photos de chantier, avant et après.</p>
+
+    <div class="gal">
+      <figure>
+        <img src="assets/avant-apres-faitage.jpg" width="980" height="980" loading="lazy" alt="Avant après sur une toiture en tuiles canal : faîtage refait et couverture nettoyée par Couvreur 31">
+        <figcaption>Avant / après : reprise du faîtage et remise en état d'une toiture en tuiles canal.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/toiture-bac-acier-zinc.jpg" width="143" height="238" loading="lazy" alt="Toiture en bac acier posée par Couvreur 31, couvreur zingueur à Labège">
+        <figcaption>Couverture en bac acier, travail de zinguerie.</figcaption>
+      </figure>
+    </div>
+
+    <div class="vignettes">
+      <figure>
+        <img src="assets/avant-apres-nettoyage-maison.jpg" width="143" height="179" loading="lazy" alt="Avant après sur la toiture d'une maison à étage remise en état par Couvreur 31">
+        <figcaption>Avant / après sur une maison à étage.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/avant-apres-demoussage-pente.jpg" width="143" height="143" loading="lazy" alt="Avant après sur un pan de toiture en tuiles remis en état par Couvreur 31 près de Toulouse">
+        <figcaption>Avant / après sur un pan de toiture.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/avant-apres-maison-plain-pied.jpg" width="143" height="143" loading="lazy" alt="Avant après sur la toiture d'une maison de plain-pied dans le bassin toulousain">
+        <figcaption>Avant / après sur une maison de plain-pied.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/avant-apres-fenetre-de-toit.jpg" width="143" height="143" loading="lazy" alt="Avant après autour d'une fenêtre de toit : tuiles et abords repris par Couvreur 31">
+        <figcaption>Avant / après autour d'une fenêtre de toit.</figcaption>
+      </figure>
+    </div>
+    <!-- Remplacer ces vignettes par des photos HD dès réception (mêmes noms de fichiers dans /assets). -->
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="sombre sect" id="contact">
+  <div class="wrap">
+    <p class="kicker">Devis, fuite, urgence</p>
+    <h2>Contactez-moi</h2>
+    <p class="lead">Le plus rapide reste l'appel. Sinon, laissez vos coordonnées, je vous rappelle.</p>
+
+    <div class="cg">
+      <div class="coord">
+        <dl>
+          <div><dt>Téléphone</dt><dd><a class="big" href="tel:+33658795254">06 58 79 52 54</a></dd></div>
+          <div><dt>E-mail</dt><dd><a class="big" href="mailto:couvreur31.pro@gmail.com">couvreur31.pro@gmail.com</a></dd></div>
+          <div><dt>Secteur</dt><dd><p>Labège 31670 et bassin toulousain</p></dd></div>
+        </dl>
+        <p style="margin-top:1.5rem">
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Couvreur+31+Lab%C3%A8ge" rel="noopener" target="_blank">Voir sur Google Maps</a>
+        </p>
+      </div>
+
+      <div class="formcard">
+        <form id="devis-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+          <input type="hidden" name="subject" value="Nouvelle demande de devis - site Couvreur 31">
+          <input type="hidden" name="from_name" value="Site Couvreur 31">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+          <div class="champ"><label for="nom">Nom</label><input type="text" id="nom" name="nom" autocomplete="name" required></div>
+          <div class="champ"><label for="tel">Téléphone</label><input type="tel" id="tel" name="telephone" autocomplete="tel" required></div>
+          <div class="champ"><label for="cp">Code postal</label><input type="text" id="cp" name="code_postal" inputmode="numeric" pattern="[0-9]{5}" placeholder="31670"></div>
+          <div class="champ"><label for="pb">Type de problème</label>
+            <select id="pb" name="type_probleme">
+              <option value="">Choisir…</option>
+              <option>Fuite ou infiltration</option>
+              <option>Installation de toiture</option>
+              <option>Réparation de toiture</option>
+              <option>Gouttières (pose ou réparation)</option>
+              <option>Inspection de toiture</option>
+              <option>Dégâts après vent ou orage</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="champ"><label for="msg">Décrivez en deux mots</label><textarea id="msg" name="message" placeholder="Exemple : gouttière percée à l'arrière de la maison, plain-pied à Ramonville."></textarea></div>
+          <button type="submit" class="btn btn-cta" style="width:100%;justify-content:center">Envoyer ma demande</button>
+          <p class="msg" id="msg-out" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Couvreur 31, couvreur zingueur</b>
+    Labège 31670, Haute-Garonne<br>
+    Tél. <a href="tel:+33658795254">06 58 79 52 54</a> · <a href="mailto:couvreur31.pro@gmail.com">couvreur31.pro@gmail.com</a>
+    <div class="zone">Zone d'intervention : Labège, Toulouse, Ramonville-Saint-Agne, Saint-Orens-de-Gameville, Castanet-Tolosan, Escalquens, Balma, Auzeville-Tolosane et le bassin toulousain.</div>
+    <div class="legal">
+      <!-- SIRET à ajouter ici une fois communiqué. -->
+      Garantie décennale.<br>
+      <a href="#contact">Mentions légales</a>
+    </div>
+  </div>
+</footer>
+
+<nav class="callbar" aria-label="Contact rapide">
+  <a href="tel:+33658795254">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Appeler
+  </a>
+  <a href="#contact" class="b">Devis</a>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "RoofingContractor",
+  "name": "Couvreur 31",
+  "description": "Couvreur zingueur à Labège et dans le bassin toulousain. Installation et réparation de toitures et de gouttières, inspection de toiture, réparation après vent ou orage.",
+  "telephone": "+33658795254",
+  "email": "couvreur31.pro@gmail.com",
+  "image": "assets/chantier-neuf-toiture.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Labège",
+    "postalCode": "31670",
+    "addressRegion": "Haute-Garonne",
+    "addressCountry": "FR"
+  },
+  "areaServed": [
+    {"@type":"City","name":"Labège"},
+    {"@type":"City","name":"Toulouse"},
+    {"@type":"City","name":"Ramonville-Saint-Agne"},
+    {"@type":"City","name":"Saint-Orens-de-Gameville"},
+    {"@type":"City","name":"Castanet-Tolosan"},
+    {"@type":"City","name":"Escalquens"},
+    {"@type":"City","name":"Balma"},
+    {"@type":"City","name":"Auzeville-Tolosane"}
+  ],
+  "hasOfferCatalog": {
+    "@type":"OfferCatalog","name":"Prestations",
+    "itemListElement":[
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Installation de toitures"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Réparation de toitures"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Installation de gouttières"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Réparation de gouttières"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Inspection de toitures"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Réparation de toitures après dommages causés par le vent ou un orage"}}
+    ]
+  }
+}
+</script>
+
+<script>
+(function(){
+  var form=document.getElementById('devis-form'), out=document.getElementById('msg-out');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(form.querySelector('input[name="access_key"]').value==='WEB3FORMS_ACCESS_KEY'){
+      out.className='msg err';
+      out.textContent="Formulaire pas encore activé (clé Web3Forms à renseigner). Appelez le 06 58 79 52 54.";
+      return;
+    }
+    out.className='msg'; out.textContent='';
+    fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(j.success){form.reset();out.className='msg ok';out.textContent="Merci, votre demande est envoyée. Je vous rappelle rapidement.";}
+        else{out.className='msg err';out.textContent="Envoi impossible. Appelez le 06 58 79 52 54.";}
+      })
+      .catch(function(){out.className='msg err';out.textContent="Envoi impossible. Appelez le 06 58 79 52 54.";});
+  });
+})();
+</script>
+
+</body>
+</html>
